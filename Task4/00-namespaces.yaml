@@ -1,0 +1,39 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: clients
+  labels:
+    business-group: client-services
+    business-group-ru: gruppa-servisov-dlya-klientov
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: jku
+  labels:
+    business-group: jku-services
+    business-group-ru: gruppa-servisov-zhku
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: smarthome
+  labels:
+    business-group: smart-home
+    business-group-ru: gruppa-servisov-umnogo-doma
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: dwh
+  labels:
+    business-group: data-platform
+    business-group-ru: khranilishche-dannykh
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: accounting
+  labels:
+    business-group: accounting
+    business-group-ru: bukhgalteriya

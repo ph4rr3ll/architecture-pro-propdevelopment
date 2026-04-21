@@ -1,0 +1,133 @@
+# =============================================================================
+#   sysadmin            -> ClusterRole cluster-admin
+#   devops-engineer     -> ClusterRole cluster-operator
+#   security-officer    -> ClusterRole security-auditor
+#   monitoring-engineer -> ClusterRole cluster-viewer
+#   dev-clients         -> Role        namespace-developer (ns: clients)
+#   dev-jku             -> Role        namespace-developer (ns: jku)
+#   dev-smarthome       -> Role        namespace-developer (ns: smarthome)
+#   dev-dwh             -> Role        namespace-developer (ns: dwh)
+#   dev-accounting      -> Role        namespace-developer (ns: accounting)
+# =============================================================================
+
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: sysadmin-binding
+subjects:
+  - kind: ServiceAccount
+    name: sysadmin
+    namespace: identity
+roleRef:
+  kind: ClusterRole
+  name: cluster-admin
+  apiGroup: rbac.authorization.k8s.io
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: devops-engineer-binding
+subjects:
+  - kind: ServiceAccount
+    name: devops-engineer
+    namespace: identity
+roleRef:
+  kind: ClusterRole
+  name: cluster-operator
+  apiGroup: rbac.authorization.k8s.io
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: security-officer-binding
+subjects:
+  - kind: ServiceAccount
+    name: security-officer
+    namespace: identity
+roleRef:
+  kind: ClusterRole
+  name: security-auditor
+  apiGroup: rbac.authorization.k8s.io
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: monitoring-engineer-binding
+subjects:
+  - kind: ServiceAccount
+    name: monitoring-engineer
+    namespace: identity
+roleRef:
+  kind: ClusterRole
+  name: cluster-viewer
+  apiGroup: rbac.authorization.k8s.io
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: dev-clients-binding
+  namespace: clients
+subjects:
+  - kind: ServiceAccount
+    name: dev-clients
+    namespace: identity
+roleRef:
+  kind: Role
+  name: namespace-developer
+  apiGroup: rbac.authorization.k8s.io
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: dev-jku-binding
+  namespace: jku
+subjects:
+  - kind: ServiceAccount
+    name: dev-jku
+    namespace: identity
+roleRef:
+  kind: Role
+  name: namespace-developer
+  apiGroup: rbac.authorization.k8s.io
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: dev-smarthome-binding
+  namespace: smarthome
+subjects:
+  - kind: ServiceAccount
+    name: dev-smarthome
+    namespace: identity
+roleRef:
+  kind: Role
+  name: namespace-developer
+  apiGroup: rbac.authorization.k8s.io
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: dev-dwh-binding
+  namespace: dwh
+subjects:
+  - kind: ServiceAccount
+    name: dev-dwh
+    namespace: identity
+roleRef:
+  kind: Role
+  name: namespace-developer
+  apiGroup: rbac.authorization.k8s.io
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: dev-accounting-binding
+  namespace: accounting
+subjects:
+  - kind: ServiceAccount
+    name: dev-accounting
+    namespace: identity
+roleRef:
+  kind: Role
+  name: namespace-developer
+  apiGroup: rbac.authorization.k8s.io
