@@ -1,0 +1,176 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: identity
+  labels:
+    purpose: rbac-subjects
+    managed-by: sysadmins
+---
+# ---------- Привилегированный пользователь: System Administrator ----------
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: sysadmin
+  namespace: identity
+  labels:
+    team: sysadmins
+    privileged: "true"
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: sysadmin-token
+  namespace: identity
+  annotations:
+    kubernetes.io/service-account.name: sysadmin
+type: kubernetes.io/service-account-token
+---
+# ---------- DevOps-инженер (настройка кластера и рабочих нагрузок) ----------
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: devops-engineer
+  namespace: identity
+  labels:
+    team: devops-team
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: devops-engineer-token
+  namespace: identity
+  annotations:
+    kubernetes.io/service-account.name: devops-engineer
+type: kubernetes.io/service-account-token
+---
+# ---------- Привилегированный пользователь: ИБ-аудитор ----------
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: security-officer
+  namespace: identity
+  labels:
+    team: security-team
+    privileged: "true"
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: security-officer-token
+  namespace: identity
+  annotations:
+    kubernetes.io/service-account.name: security-officer
+type: kubernetes.io/service-account-token
+---
+# ---------- Мониторинг инфраструктуры (observability / on-call) ----------
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: monitoring-engineer
+  namespace: identity
+  labels:
+    team: monitoring-team
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: monitoring-engineer-token
+  namespace: identity
+  annotations:
+    kubernetes.io/service-account.name: monitoring-engineer
+type: kubernetes.io/service-account-token
+---
+# ---------- Команда разработки контура "Клиенты" ----------
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: dev-clients
+  namespace: identity
+  labels:
+    team: dev-clients-team
+    business-group: clients
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: dev-clients-token
+  namespace: identity
+  annotations:
+    kubernetes.io/service-account.name: dev-clients
+type: kubernetes.io/service-account-token
+---
+# ---------- Команда разработки контура "ЖКУ" (для собственников) ----------
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: dev-jku
+  namespace: identity
+  labels:
+    team: dev-jku-team
+    business-group: jku
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: dev-jku-token
+  namespace: identity
+  annotations:
+    kubernetes.io/service-account.name: dev-jku
+type: kubernetes.io/service-account-token
+---
+# ---------- Команда разработки контура "Умный дом" ----------
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: dev-smarthome
+  namespace: identity
+  labels:
+    team: dev-smarthome-team
+    business-group: smarthome
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: dev-smarthome-token
+  namespace: identity
+  annotations:
+    kubernetes.io/service-account.name: dev-smarthome
+type: kubernetes.io/service-account-token
+---
+# ---------- Команда дата-инженеров (контур DWH) ----------
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: dev-dwh
+  namespace: identity
+  labels:
+    team: dev-dwh-team
+    business-group: dwh
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: dev-dwh-token
+  namespace: identity
+  annotations:
+    kubernetes.io/service-account.name: dev-dwh
+type: kubernetes.io/service-account-token
+---
+# ---------- Команда разработки контура "Бухгалтерия" ----------
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: dev-accounting
+  namespace: identity
+  labels:
+    team: dev-accounting-team
+    business-group: accounting
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: dev-accounting-token
+  namespace: identity
+  annotations:
+    kubernetes.io/service-account.name: dev-accounting
+type: kubernetes.io/service-account-token
